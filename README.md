@@ -17,6 +17,7 @@ sources/           resume.yaml          output/
 ## Usage
 
 ```bash
+git config core.hooksPath .githooks  # once per clone: Conventional Commits hook
 rendercv render resume.yaml          # render to output/
 rendercv render resume.yaml --watch  # re-render on save
 ```
