@@ -53,10 +53,12 @@ flowchart LR
 
 ## Working locally
 
+Requires [uv](https://docs.astral.sh/uv/) and `make`.
+
 ```bash
-git config core.hooksPath .githooks  # once per clone: Conventional Commits hook
-rendercv render resume.yaml          # render to output/
-rendercv render resume.yaml --watch  # re-render on save
+make setup   # once per clone: install pinned deps + enable git hooks
+make render  # render the resume to output/
+make watch   # re-render on save
 ```
 
 ## Layout
@@ -66,6 +68,8 @@ rendercv render resume.yaml --watch  # re-render on save
 ├── resume.yaml          # the resume (RenderCV)
 ├── sources/             # private career notes (gitignored)
 ├── output/              # rendered artifacts (gitignored)
+├── pyproject.toml       # pinned toolchain (rendercv), locked by uv.lock
+├── Makefile             # setup · render · watch
 ├── .githooks/           # commit-msg hook: Conventional Commits
 └── .github/
     ├── workflows/       # ci.yml (PR checks) · release.yml (version + release + Pages)
