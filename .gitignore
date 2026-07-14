@@ -3,6 +3,7 @@ sources/
 
 # Generated artifacts
 output/
+.venv/
 
 # Per-job resume variants (reveal where I'm applying)
 resume.*.yaml

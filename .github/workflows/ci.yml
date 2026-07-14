@@ -29,7 +29,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
 
       - name: Render resume
-        run: uvx --from 'rendercv[full]==2.8' rendercv render resume.yaml
+        run: uv run --locked rendercv render resume.yaml
 
       - name: Upload PDF preview
         uses: actions/upload-artifact@v4
