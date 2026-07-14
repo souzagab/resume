@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Conventional Commits check. Enable once per clone with:
+#   git config core.hooksPath .githooks
+
+subject="$(head -n1 "$1")"
+
+# Git-generated subjects and autosquash prefixes pass through
+case "$subject" in
+  Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;;
+esac
+
+pattern='^(feat|fix|docs|refactor|perf|test|build|ci|chore|style|revert)(\([a-z0-9./-]+\))?!?: .+'
+if ! grep -qE "$pattern" <<<"$subject"; then
+  {
+    echo "commit-msg: subject must follow Conventional Commits:"
+    echo "  <type>(<scope>)?: <description>"
+    echo "  types: feat fix docs refactor perf test build ci chore style revert"
+    echo "  got: $subject"
+  } >&2
+  exit 1
+fi
+
+if [ "${#subject}" -gt 72 ]; then
+  echo "commit-msg: subject longer than 72 chars (${#subject})" >&2
+  exit 1
+fi
