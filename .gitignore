@@ -11,3 +11,4 @@ resume.*.yaml
 # Local AI tooling (private instructions and config)
 .claude/
 CLAUDE.md
+.mcp.json

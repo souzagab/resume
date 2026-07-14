@@ -78,6 +78,8 @@ cv:
         start_date: 2023-01
         end_date: 2024-03
         location: Brazil
+        highlights:
+          - "Extensions: AI (LLMs and GNNs), Introduction to AI Models"
       - institution: Centro Universitário Hermínio Ometto (FHO)
         area: Computer Information Systems
         degree: BS
@@ -90,9 +92,9 @@ cv:
       - label: AI & agents
         details: LangGraph, MCP, RAG, human-in-the-loop (HITL), OpenAI, AWS Bedrock, FastAPI
       - label: Infrastructure
-        details: Kubernetes, Docker, AWS, GCP, ArgoCD, Linux, CI/CD
+        details: Kubernetes, Docker, AWS, GCP, Terraform, GitOps (ArgoCD, Argo Rollouts), KEDA, Linux, CI/CD
       - label: Observability
-        details: Datadog, Prometheus, Grafana, PagerDuty, New Relic, Sentry
+        details: Datadog, PagerDuty, Prometheus, Grafana, New Relic, Sentry, on-call automation
       - label: Backend
         details: Ruby on Rails, PostgreSQL, event-driven architecture (AWS SQS/SNS), REST APIs
       - label: Languages
