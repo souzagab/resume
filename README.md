@@ -1,20 +1,57 @@
-# resume
+<h1 align="center">Gabriel Silva — Resume</h1>
 
-Resume as code: plain-text source of truth → [RenderCV](https://github.com/rendercv/rendercv) YAML → typeset PDF (Typst), built, versioned and released by CI.
+<p align="center">
+  Resume as code: plain-text source of truth → <a href="https://github.com/rendercv/rendercv">RenderCV</a> YAML → typeset PDF,<br>
+  built, versioned and shipped entirely by CI.
+</p>
 
-**📄 Latest PDF: [souzagab.github.io/resume](https://souzagab.github.io/resume/)** — or grab it from the [latest release](../../releases/latest/download/Gabriel-Silva-Resume.pdf).
+<p align="center">
+  <a href="../../releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/souzagab/resume?color=0969da"></a>
+  <a href="../../actions/workflows/release.yml"><img alt="Release" src="https://github.com/souzagab/resume/actions/workflows/release.yml/badge.svg"></a>
+  <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196?logo=conventionalcommits&logoColor=white"></a>
+</p>
 
+<p align="center">
+  <a href="https://souzagab.github.io/resume/"><b>📄 View the latest PDF</b></a>
+  &nbsp;·&nbsp;
+  <a href="../../releases/latest/download/Gabriel-Silva-Resume.pdf">Download from releases</a>
+</p>
+
+---
+
+## How it works
+
+```mermaid
+flowchart LR
+    S["sources/<br/><i>private career notes</i>"] -- "curate,<br/>never invent" --> Y["resume.yaml"]
+    Y -- "rendercv render" --> P["Gabriel-Silva-Resume.pdf"]
+    P --> R["GitHub Release<br/><i>semver tag</i>"]
+    P --> G["GitHub Pages"]
 ```
-sources/           resume.yaml          output/
-(raw career        (structured resume,  (PDF — selectable text,
- notes, private)   curated content)      ATS-friendly)
-```
 
-- **`sources/`** — raw career notes, the single source of truth. Private, gitignored.
-- **`resume.yaml`** — the resume itself. Only content backed by the source; nothing invented.
-- **`output/`** — rendered artifacts (PDF, Typst, Markdown). Generated, gitignored.
+| Path | Role | Tracked |
+|---|---|---|
+| `sources/` | Raw career notes — the single source of truth | private, gitignored |
+| `resume.yaml` | The resume itself; only content backed by the source | ✅ |
+| `output/` | Rendered artifacts (PDF, Typst, Markdown) | generated, gitignored |
 
-## Usage
+## Pipeline
+
+**Pull request**
+- `render` — the resume must build; the PDF is attached as an artifact for preview
+- `lint-pr-title` — the PR title must follow Conventional Commits (squash merges make it the commit subject on `main`)
+
+**Merge to `main`**
+- The next [semantic version](https://semver.org) is computed from the commit messages since the last tag
+- A release is published with the PDF attached, and [GitHub Pages](https://souzagab.github.io/resume/) is redeployed
+
+| Commit / PR title | Version bump |
+|---|---|
+| `feat!:` or `BREAKING CHANGE:` | major |
+| `feat:` | minor |
+| `fix:`, `docs:`, `ci:`, `chore:`, … | patch |
+
+## Working locally
 
 ```bash
 git config core.hooksPath .githooks  # once per clone: Conventional Commits hook
@@ -22,7 +59,17 @@ rendercv render resume.yaml          # render to output/
 rendercv render resume.yaml --watch  # re-render on save
 ```
 
-## Pipeline
+## Layout
 
-- **Pull requests** — CI renders the resume as a required check; the PDF is attached as a build artifact for preview.
-- **Merge to `main`** — CI computes the next [semantic version](https://semver.org) from [Conventional Commits](https://www.conventionalcommits.org) (breaking change → major, `feat` → minor, anything else → patch), publishes a release with the PDF attached, and deploys it to [GitHub Pages](https://souzagab.github.io/resume/).
+```
+.
+├── resume.yaml          # the resume (RenderCV)
+├── sources/             # private career notes (gitignored)
+├── output/              # rendered artifacts (gitignored)
+├── .githooks/           # commit-msg hook: Conventional Commits
+└── .github/
+    ├── workflows/       # ci.yml (PR checks) · release.yml (version + release + Pages)
+    └── pages/           # Pages entry point (redirects to the PDF)
+```
+
+<p align="center"><sub>Typeset with <a href="https://github.com/rendercv/rendercv">RenderCV</a> + <a href="https://typst.app">Typst</a>.</sub></p>
