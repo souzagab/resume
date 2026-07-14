@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+# Rule: every fact here must exist in sources/career.md. Target: 1 page.
+cv:
+  name: Gabriel Silva
+  headline: Senior Software Engineer · Site Reliability Engineer
+  location: São Paulo, Brazil
+  email: me@souzagab.com
+  photo:
+  phone:
+  website:
+  social_networks:
+    - network: LinkedIn
+      username: souzagab
+    - network: GitHub
+      username: souzagab
+  custom_connections:
+  sections:
+    summary:
+      - Senior Software Engineer and Site Reliability Engineer with 6+ years designing, shipping and operating production systems — from Rails monoliths and event-driven microservices (AWS SQS/SNS) to the Kubernetes platform they run on. I debug reliability problems by reading the code, not just watching dashboards. Currently leading incident-response automation at HiBob, building an AI agent (Python, LangGraph, MCP) that investigates production incidents from Slack with human-in-the-loop approval.
+    experience:
+      - company: HiBob
+        position: Senior Site Reliability Engineer
+        start_date: 2026-04
+        end_date: present
+        location: Remote - Tel Aviv, Israel
+        summary:
+        highlights:
+          - Leading incident-response automation (AI agents) and day-to-day reliability for production services on Kubernetes and AWS.
+          - Built an AI SRE incident-investigation agent (Python, LangGraph) since early 2025 — RAG, human-in-the-loop approval flows and MCP integrations with Datadog, GitHub and ArgoCD; runs on Kubernetes with FastAPI, PostgreSQL and SQS, backed by OpenAI and AWS Bedrock.
+      - company: HiBob
+        position: Site Reliability Engineer
+        start_date: 2024-06
+        end_date: 2026-05
+        location: Remote - Tel Aviv, Israel
+        summary:
+        highlights:
+          - Automated critical alerting and remediation workflows in Datadog and PagerDuty, reducing MTTA and MTTR.
+          - Built reliable, scalable services on Kubernetes and AWS, applying software engineering principles to operations.
+      - company: HiBob
+        position: Senior Backend Engineer / DevOps Advocate
+        start_date: 2022-09
+        end_date: 2024-06
+        location: Remote - Lisbon, Portugal
+        summary:
+        highlights:
+          - Led the integration of Ruby and Java environments into a unified Kubernetes cluster, significantly improving deployment speed and reliability.
+          - Redesigned the Rails monolith authentication (Devise), integrating with the Java environment (Kotlin/Scala) via AWS KMS — seamless SSO across applications.
+          - Architected an event-driven Ruby↔Java integration using AWS SQS/SNS for real-time data synchronization.
+      - company: HiBob (via Bugle acquisition)
+        position: Backend Engineer
+        start_date: 2022-03
+        end_date: 2022-09
+        location: Remote - Lisbon, Portugal
+        summary:
+        highlights:
+          - Sole backend engineer of a SaaS LMS; improved the main product feature's performance by ~20% (4s faster loading) using advanced PostgreSQL techniques.
+          - Independently managed the production environment (AWS, Kubernetes), including security updates and deployment improvements.
+      - company: Caiena
+        position: Backend / Full Stack Engineer
+        start_date: 2020-12
+        end_date: 2022-03
+        location: Remote - Campinas, Brazil
+        summary:
+        highlights:
+          - Built a car rental management platform (Ruby on Rails + Vue.js) for one of Brazil's largest fleet companies, including a search engine for optimal maintenance suppliers that delivered significant cost savings.
+          - Expanded the microservices architecture with new APIs and gems, reaching nearly 100% test coverage; improved CI/CD automation and cloud deployments.
+      - company: Kazap Tecnologia
+        position: Software Engineer (prev. Intern)
+        start_date: 2019-09
+        end_date: 2021-01
+        location: Mogi Guaçu, Brazil
+        summary: Full-stack Ruby on Rails and Vue.js development for consulting clients in healthcare and insurance, on legacy systems and new Rails API-only + Nuxt.js applications.
+        highlights:
+    education:
+      - institution: PUC Minas
+        area: Cloud Computing
+        degree: Postgrad.
+        start_date: 2023-01
+        end_date: 2024-03
+        location: Brazil
+      - institution: Centro Universitário Hermínio Ometto (FHO)
+        area: Computer Information Systems
+        degree: BS
+        start_date: 2018-01
+        end_date: 2021-12
+        location: Brazil
+    skills:
+      - label: Programming
+        details: Python, Ruby, JavaScript, Kotlin, Scala
+      - label: AI & agents
+        details: LangGraph, MCP, RAG, human-in-the-loop (HITL), OpenAI, AWS Bedrock, FastAPI
+      - label: Infrastructure
+        details: Kubernetes, Docker, AWS, GCP, ArgoCD, Linux, CI/CD
+      - label: Observability
+        details: Datadog, Prometheus, Grafana, PagerDuty, New Relic, Sentry
+      - label: Backend
+        details: Ruby on Rails, PostgreSQL, event-driven architecture (AWS SQS/SNS), REST APIs
+      - label: Languages
+        details: Portuguese (native), English (full professional)
+design:
+  theme: classic
+  page:
+    top_margin: 0.5in
+    bottom_margin: 0.5in
+    left_margin: 0.6in
+    right_margin: 0.6in
+    show_footer: false
+    show_top_note: false
+  typography:
+    line_spacing: 0.5em
+    font_size:
+      body: 9.5pt
+      name: 24pt
+  header:
+    space_below_name: 0.4cm
+    space_below_headline: 0.4cm
+    space_below_connections: 0.4cm
+  section_titles:
+    space_above: 0.35cm
+    space_below: 0.2cm
+  sections:
+    space_between_regular_entries: 0.8em
+    show_time_spans_in: []
+  entries:
+    degree_width: 1.9cm
+locale:
+  language: english
+settings:
+  current_date: today
+  render_command:
+    output_folder: output
+    typst_path: OUTPUT_FOLDER/Gabriel-Silva-Resume.typ
+    pdf_path: OUTPUT_FOLDER/Gabriel-Silva-Resume.pdf
+    markdown_path: OUTPUT_FOLDER/Gabriel-Silva-Resume.md
+    dont_generate_markdown: false
+    dont_generate_html: true
+    dont_generate_typst: false
+    dont_generate_pdf: false
+    dont_generate_png: true
+  bold_keywords: []
+  pdf_title: Gabriel Silva - Resume
