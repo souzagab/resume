@@ -1,0 +1,12 @@
+# Private: raw career notes, never published
+sources/
+
+# Generated artifacts
+output/
+
+# Per-job resume variants (reveal where I'm applying)
+resume.*.yaml
+
+# Local AI tooling (private instructions and config)
+.claude/
+CLAUDE.md
