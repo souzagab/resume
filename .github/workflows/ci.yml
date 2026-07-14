@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Render resume
+        run: uvx --from 'rendercv[full]==2.8' rendercv render resume.yaml
+
+      - name: Upload PDF preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-pdf
+          path: output/Gabriel-Silva-Resume.pdf
