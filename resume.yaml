@@ -72,6 +72,14 @@ cv:
         summary: Full-stack Ruby on Rails and Vue.js development for consulting clients in healthcare and insurance, on legacy systems and new Rails API-only + Nuxt.js applications.
         highlights:
     education:
+      - institution: Universidade Federal de Pernambuco (CIn/UFPE)
+        area: Deep Learning
+        degree: Postgrad.
+        start_date: 2026-05
+        end_date: present
+        location: Brazil
+        highlights:
+          - "In progress: LLMs, autonomous agents, MLOps, diffusion models"
       - institution: PUC Minas
         area: Cloud Computing
         degree: Postgrad.
@@ -109,19 +117,19 @@ design:
     show_footer: false
     show_top_note: false
   typography:
-    line_spacing: 0.5em
+    line_spacing: 0.45em
     font_size:
       body: 9.5pt
       name: 24pt
   header:
-    space_below_name: 0.4cm
-    space_below_headline: 0.4cm
-    space_below_connections: 0.4cm
+    space_below_name: 0.3cm
+    space_below_headline: 0.3cm
+    space_below_connections: 0.3cm
   section_titles:
-    space_above: 0.35cm
-    space_below: 0.2cm
+    space_above: 0.28cm
+    space_below: 0.16cm
   sections:
-    space_between_regular_entries: 0.8em
+    space_between_regular_entries: 0.65em
     show_time_spans_in: []
   entries:
     degree_width: 1.9cm
